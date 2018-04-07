@@ -78,5 +78,6 @@ it would return `[abc, def]`. If the false was replaced with a `true`, the outpu
 
 Another example:
 ```java
-
+config.getKeys("abc", false, true);
 ```
+If run with our config from above, this would produce `[abc.cde, abc.xyz]`. The `false` in this case is the same as above. If you changed the `true` to another `false`, it would chop of the `abc.` bit.
