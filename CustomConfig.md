@@ -6,7 +6,6 @@ Normal properties like Strings, Integers, Decimals, etc. don't need any special 
 e.g.:<br>
 ```yml
 something: 
-
   test: abc
   some-number: 123
 ```
