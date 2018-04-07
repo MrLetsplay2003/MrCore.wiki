@@ -74,7 +74,7 @@ abc:
 def: 
   ghi: Something else
 ```
-it would return `[abc, def]`. If the false was replaced with a `true`, the output would be `[abc, abc.cde, abc.xyz, def, def.ghi]`. (If set to true, all keys from subclasses will be added as well)
+it would return `[abc, def]`. If the false was replaced with a `true`, the output would be `[abc, abc.cde, abc.xyz, def, def.ghi]`. (If set to true, all keys from subclasses would be added as well)
 
 Another example:
 ```java
