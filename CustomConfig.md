@@ -56,7 +56,7 @@ You can also load a default config from a specific class path. Just keep in mind
 config.loadDefaultFromClassPathSafely("someClassPath/config.yml", false);
 ```
 The second parameter and the "safely" part are the same as described above (no overrides, no try/catch)<br>
-*(You can't load compact defaults from class path, though i'll add that as well)*
+*(You can't load compact defaults from class path, though i'll maybe add that as well at some point)*
 
 ## Other features
 ### getKeys()
