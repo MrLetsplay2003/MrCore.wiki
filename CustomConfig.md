@@ -25,7 +25,7 @@ an-integer-list:
 ## Comments
 The header comment (at the very top of the config) has to be prefixed with `## `, normal comments need to be prefixed with `# `
 
-[create an anchor](#devs)
+(#devs)
 # For developers
 ## Setting up the CustomConfig
 First, you need to create a CustomConfig instance
