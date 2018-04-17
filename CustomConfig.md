@@ -26,6 +26,7 @@ an-integer-list:
 The header comment (at the very top of the config) has to be prefixed with `## `, normal comments need to be prefixed with `# `
 
 <a name="devs"></a>
+<a name="developers"></a>
 # For developers
 ## Setting up the CustomConfig
 First, you need to create a CustomConfig instance
@@ -59,6 +60,7 @@ config.loadDefaultFromClassPathSafely("someClassPath/config.yml", false);
 The second parameter and the "safely" part are the same as described above (no overrides, no try/catch)<br>
 *(You can't load compact defaults from class path, though i'll maybe add that as well at some point)*
 
+<a name="other"></a>
 ## Other features
 ### getKeys()
 `getKeys()` returns a list of keys, either from the top layer or from some specific path<br>
