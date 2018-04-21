@@ -2,7 +2,7 @@
 <li>
 	<a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">CustomConfig</a>
 	<ul>
-		<h4>Getting started</h4>
+		Getting started
 		<ul>
 			<li><a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Users</a><li>
 		</ul>
