@@ -16,4 +16,4 @@
 </ul>
 <br>
 Need more help?
-Feel free to contact me via Discord (MrLetsplay#6865 or )
+Feel free to contact me via <a href="https://discord.me/eglp">Discord</a>
