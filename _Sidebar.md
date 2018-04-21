@@ -4,6 +4,8 @@
   <ul>
     <li>
       <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Users</a>
+    </li>
+    <li>
       <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#devs">Developers</a>
     </li>
   </ul>
