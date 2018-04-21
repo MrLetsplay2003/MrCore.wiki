@@ -1,17 +1,21 @@
 <ul>
 <li>
-  <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">CustomConfig</a>
-  <ul>
-    <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Getting started: Users</a>
-    </li>
-    <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#devs">Getting started: Developers</a>
-    </li>
-    <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#other">Other features</a>
-    </li>
-  </ul>
+	<a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">CustomConfig</a>
+	<ul>
+		<h4>Getting started</h4>
+		<ul>
+			<li><a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Users</a><li>
+		</ul>
+		<li>
+			<a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Users</a>
+		</li>
+			<li>
+		<a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#devs">Developers</a>
+			</li>
+		<li>
+			<a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#other">Other features</a>
+		</li>
+	</ul>
 </li>
 </ul>
 Need more help?
