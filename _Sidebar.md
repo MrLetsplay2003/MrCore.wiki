@@ -8,6 +8,9 @@
     <li>
       <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#devs">Developers</a>
     </li>
+    <li>
+      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#other">Useful stuff for devs</a>
+    </li>
   </ul>
 </li>
 </ul>
