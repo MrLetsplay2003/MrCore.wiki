@@ -3,10 +3,10 @@
   <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">CustomConfig</a>
   <ul>
     <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Users</a>
+      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Getting started: Users</a>
     </li>
     <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#devs">Developers</a>
+      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#devs">Getting started: Developers</a>
     </li>
     <li>
       <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#other">Other features</a>
