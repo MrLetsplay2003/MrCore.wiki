@@ -1,6 +1,6 @@
 <ul>
+<li><a href="https://github.com/MrLetsplay2003/MrCore/wiki/Getting-Started">Getting Started</a></li>
 <li>
-  <a href="https://github.com/MrLetsplay2003/MrCore/wiki/Getting-Started">Getting Started</a>
   <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">CustomConfig</a>
   <ul>
     <li>
