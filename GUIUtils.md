@@ -33,9 +33,26 @@ builder.addElement(slot, new GUIElement() {
     }
 
   }.setAction(new GUIElementAction() {
+
     public void onAction(GUIElementActionEvent event) {
       // Here you can handle the onClicked event
       // You can also access the underlying InventoryClickEvent if you need to
     }
-  })
+
+  });
 ```
+You can also add an action to a StaticGUIElement
+### Building the GUI
+To actually use the GUI, you need to build the GUI using
+```
+GUI gui = builder.build();
+```
+You can save this GUI instance to a variable as it doesn't need to be rebuilt every single time (in normal cases at least).
+### Opening the GUI to a player
+You can open a built GUI to a player (convert it into a bukkit Inventory) by calling
+```java
+gui.getForPlayer(player);
+```
+Every subfunction to make the GUIElements into ItemStacks will be passed this player. This also means that you don't have to pass one if you don't rely on it being given to you<br>
+<br>
+And that's pretty much it (for the single page GUI at least). Now you can create a really complex GUI with just a few simple function calls
