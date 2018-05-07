@@ -22,4 +22,20 @@ You can add an element as simple as saying
 ```java
 builder.addElement(slot, new StaticGUIElement(itemStack));
 ```
-though that just adds a non-clickable element with the fixed ItemStack `itemStack`
+though that just adds a non-clickable element with the fixed ItemStack `itemStack`<br>
+<br>
+To add a flexible, interactive element to the builder, you can use
+```java
+builder.addElement(slot, new GUIElement() {
+
+    public ItemStack getItem(Player p) {
+      // Here you need to return an ItemStack for that specific player
+    }
+
+  }.setAction(new GUIElementAction() {
+    public void onAction(GUIElementActionEvent event) {
+      // Here you can handle the onClicked event
+      // You can also access the underlying InventoryClickEvent if you need to
+    }
+  })
+```
