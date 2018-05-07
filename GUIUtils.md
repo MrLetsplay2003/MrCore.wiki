@@ -56,3 +56,5 @@ gui.getForPlayer(player);
 Every subfunction to make the GUIElements into ItemStacks will be passed this player. This also means that you don't have to pass one if you don't rely on it being given to you<br>
 <br>
 And that's pretty much it (for the single page GUI at least). Now you can create a really complex GUI with just a few simple function calls
+## Multi page GUIs
+(Documentation coming soon)
