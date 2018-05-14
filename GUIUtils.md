@@ -106,8 +106,11 @@ You can access it using
 ```java
 int page = (int) ((GUIHolder)inv.getHolder()).getProperties().get("page");
 ```
-where `inv` is the inventory (not GUI!)
+where `inv` is the inventory (not GUI!)<br>
 You can also achieve the same by calling
 ```java
 int page = GUIMultiPage.getPage(inv);
 ```
+<br>
+<br>
+More documentation coming soon!
