@@ -96,7 +96,18 @@ and/or
 ```java
 builderMulti.addNextPageElement(slot, previousPageItemStack);
 ```
-(Note: You can also make next/previous page elements yourself using the [GUI properties](https://github.com/MrLetsplay2003/MrCore/wiki/GUIUtils#gui-properties))
+(Note: You can also make next/previous page elements yourself using the GUI properties described below)
 ## Other useful features
 <a name="gui-properties"></a>
 ### GUI Properties
+#### Default properties
+Currently, only the GUIMultiPage contains a default property, "page".<br>
+You can access it using
+```java
+int page = (int) ((GUIHolder)inv.getHolder()).getProperties().get("page");
+```
+where `inv` is the inventory (not GUI!)
+You can also achieve the same by calling
+```java
+int page = GUIMultiPage.getPage(inv);
+```
