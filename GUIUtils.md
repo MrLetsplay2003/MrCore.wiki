@@ -96,7 +96,7 @@ and/or
 ```java
 builderMulti.addNextPageElement(slot, previousPageItemStack);
 ```
-(Note: You can also make next/previous page elements yourself using the 
+(Note: You can also make next/previous page elements yourself using the [GUI properties](https://github.com/MrLetsplay2003/MrCore/wiki/GUIUtils#gui-properties))
 ## Other useful features
 <a name="gui-properties"></a>
 ### GUI Properties
