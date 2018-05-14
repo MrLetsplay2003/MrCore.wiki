@@ -111,6 +111,11 @@ You can also achieve the same by calling
 ```java
 int page = GUIMultiPage.getPage(inv);
 ```
+#### Custom Properties
+The GUIBuilder defines a method to set default properties for all sub-instances of this GUI. All GUIHolders (which you can get like described above) will contain these
+```java
+builder.setProperties(propertyHashMap);
+```
+You can access the HashMap as described above to also make instance-specific properties<br>
 <br>
-<br>
-More documentation coming soon!
+(More documentation coming soon)
