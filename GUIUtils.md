@@ -57,4 +57,32 @@ Every subfunction to make the GUIElements into ItemStacks will be passed this pl
 <br>
 And that's pretty much it (for the single page GUI at least). Now you can create a really complex GUI with just a few simple function calls
 ## Multi page GUIs
-(Documentation coming soon)
+All the basic functions of the GUIBuilder are available as described above.<br>
+This section just describes the features specific to the GUIBuilderMultiPage
+### Setting the supplier
+Any multi page GUI needs to have a supplier to provide the dynamically changing page items.<br>
+You can set it using
+```java
+builderMulti.setSupplier(new ItemSupplier<T> {
+
+    public List<T> getItems() {
+      // Here you need to return a list of all items for the GUIMultiPage
+    }
+
+    public ItemStack toItemStack(T item, Player p) {
+      // This method is used to convert an element of type T to a bukkit ItemStack
+    }
+
+  });
+```
+### Setting the page item slots
+To tell MrCore where to place the items you supply like described above, you need to call either of these methods.
+```java
+builderMulti.addPageSlots(someSlot, someOtherSlot, etc);
+```
+or
+```java
+builderMulti.addPageSlotsInRage(from, to);
+```
+This will be used to calculate the number of items on each page.<br>
+MrCore will place the items according to the order they're added in
