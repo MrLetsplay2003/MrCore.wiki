@@ -24,7 +24,7 @@ builder.addElement(slot, new StaticGUIElement(itemStack));
 ```
 though that just adds a non-clickable element with the fixed ItemStack `itemStack`<br>
 <br>
-To add a flexible, interactive element to the builder, you can use
+To add a dynamic, interactive element to the builder, you can use
 ```java
 builder.addElement(slot, new GUIElement() {
 
@@ -86,3 +86,16 @@ builderMulti.addPageSlotsInRage(from, to);
 ```
 This will be used to calculate the number of items on each page.<br>
 MrCore will place the items according to the order they're added in
+### Adding "switch page" elements
+MrCore allows you to add basic "switch page" elements really easily.<br>
+The only thing you need to do is call
+```java
+builderMulti.addNextPageElement(slot, nextPageItemStack);
+```
+and/or
+```java
+builderMulti.addNextPageElement(slot, previousPageItemStack);
+```
+(Note: You can also make next/previous page elements yourself using the 
+## Other useful features
+### GUI Properties
