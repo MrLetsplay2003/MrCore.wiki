@@ -99,6 +99,7 @@ and/or
 builderMulti.addNextPageElement(slot, previousPageItemStack);
 ```
 (Note: You can also make next/previous page elements yourself using the GUI properties described below)
+<a name="other"></a>
 ## Other useful features
 <a name="gui-properties"></a>
 ### GUI Properties
