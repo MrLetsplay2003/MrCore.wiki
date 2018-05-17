@@ -18,13 +18,13 @@
   <a href="https://github.com/MrLetsplay2003/MrCore/wiki/GUIUtils">GUIUtils</a>
   <ul>
     <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">GUI</a>
+      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/GUIUtils">GUI</a>
     </li>
     <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#multi">GUIMultiPage</a>
+      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/GUIUtils#multi">GUIMultiPage</a>
     </li>
     <li>
-      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig#other">Other features</a>
+      <a href="https://github.com/MrLetsplay2003/MrCore/wiki/GUIUtils#other">Other features</a>
     </li>
   </ul>
 </li>
