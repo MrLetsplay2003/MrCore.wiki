@@ -84,7 +84,7 @@ builderMulti.addPageSlots(someSlot, someOtherSlot, etc);
 ```
 or
 ```java
-builderMulti.addPageSlotsInRage(from, to);
+builderMulti.addPageSlotsInRange(from, to);
 ```
 This will be used to calculate the number of items on each page.<br>
 MrCore will place the items according to the order they're added in
