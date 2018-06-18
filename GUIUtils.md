@@ -121,4 +121,17 @@ builder.setProperties(propertyHashMap);
 ```
 You can access the HashMap as described above to also make instance-specific properties<br>
 <br>
-(More documentation coming soon)
+Another, more convenient way of setting custom properties at build time is by using the #getForPlayer(..., Map<String, Object) methods<br>
+To make property management easier, the GUIUtils class also provides a class called "GUIHolderPropertyMap".<br>
+You can create an instance using
+´´´java
+GUIHolderPropertyMap map = new GUIHolderPropertyMap();
+´´´
+and then call the methods like you would on a GUIHolder
+```java
+map.put("abc", "cde"); // Not recommended
+map.put(plugin, "abc", "def"); // plugin is your plugin instance. This method is used to prevent field name collision
+
+map.get("abc"); // Returns "cde"
+map.get(plugin, "abc"); // Returns "def"
+```
