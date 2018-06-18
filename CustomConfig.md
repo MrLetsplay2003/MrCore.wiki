@@ -91,3 +91,7 @@ Instead of relying on a config file, you can also load configs directly from a U
 new CustomConfig(configURL, false).loadConfigSafely();
 ```
 and there you go! The config was now loaded straight from the internet. You can't save external configs though, but you could load them into another config with `loadDefault()`
+### Object Mappers
+_Note: Bukkit classes that implement ConfigSerializable are not yet handled by the CustomConfig, though that is planned for a future update_<br>
+Object mappers can be used to save and retrieve complex objects in a CustomConfig.<br>
+(more documentation coming soon)
