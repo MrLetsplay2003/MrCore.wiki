@@ -91,7 +91,54 @@ Instead of relying on a config file, you can also load configs directly from a U
 new CustomConfig(configURL, false).loadConfigSafely();
 ```
 and there you go! The config was now loaded straight from the internet. You can't save external configs though, but you could load them into another config with `loadDefault()`
-### Object Mappers
+### Object Mappers (ConfigExpansions.ExpandableCustomConfig)
 _Note: Bukkit classes that implement ConfigSerializable are not yet handled by the CustomConfig, though that is planned for a future update_<br>
 Object mappers can be used to save and retrieve complex objects in a CustomConfig.<br>
-(more documentation coming soon)
+To use them, you first need to register them to yout ExpandableCustomConfig instance<br>
+In this example i'll use a simple class called "SomeClass"
+```java
+public class SomeClass {
+  
+  public String someString;
+  public int someInt;
+
+  public SomeClass(String someString, int someInt) {
+    this.someString = someString;
+    this.someInt = someInt;
+  }
+}
+```
+To register a mapper for this class, you need to call the ExpandableCustomConfig#registerMapper(ObjectMapper) function
+```java
+ObjectMapper<SomeClass> mapper = new ObjectMapper<SomeClass>() {
+  
+  @Override
+  public Map<String, Object> mapObject(SomeClass obj) {
+    Map<String, Object> map = new HashMap<>();
+    map.put("some-string", obj.someString);
+    map.put("some-int", obj.someInt);
+    return map;
+  }
+
+  @Override
+  public SomeClass constructObject(Map<String, Object> map) {
+    if(!requireKeys("some-string", "some-int")) return null; // This is optional, like this the method will return null instead of throwing a InvalidTypeException
+    String someString = (String) map.get("some-string"); // This can be safely done due to the CustomConfig type specifications
+    Integer someInt = castGeneric(map.get("some-int"), Integer.class);
+    return new SomeClass(someString, someInt);
+  }
+
+}
+```
+The ObjectMapper thus needs to define a method to convert the Object into a Map<String, Object> as well as a method to convert it back into an Object instance.<br>
+To now save/load objects (or even lists of these objects) in your config you can call
+```java
+SomeClass obj = new SomeClass("This is some String", 10);
+config.set("some-key", obj);
+```
+and to retrieve it
+```java
+SomeClass loadedObj = config.getMappable("some-key", SomeClass.class);
+System.out.println(loadedObj.someString + " / " + loadedObj.someInt); // Will give "This is some String / 10"
+
+```
