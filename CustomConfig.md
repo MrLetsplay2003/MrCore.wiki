@@ -143,7 +143,7 @@ System.out.println(loadedObj.someString + " / " + loadedObj.someInt); // Will gi
 ```
 Or to save/load a list of these Objects
 ```java
-config.set("someClasses", oldSomeClassList);
-List<SomeClass> someClassList = config.getMappableList("someClasses");
+config.set("some-classes", oldSomeClassList);
+List<SomeClass> someClassList = config.getMappableList("some-classes");
 ```
 (The BukkitCustomConfig also extends ExpandableCustomConfig and defines default object mappers for ItemStack and Location)
