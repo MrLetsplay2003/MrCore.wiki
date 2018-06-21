@@ -140,5 +140,5 @@ and to retrieve it
 ```java
 SomeClass loadedObj = config.getMappable("some-key", SomeClass.class);
 System.out.println(loadedObj.someString + " / " + loadedObj.someInt); // Will give "This is some String / 10"
-
 ```
+(The BukkitCustomConfig also extends ExpandableCustomConfig and defines default object mappers for ItemStack and Location)
