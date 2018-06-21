@@ -141,4 +141,9 @@ and to retrieve it
 SomeClass loadedObj = config.getMappable("some-key", SomeClass.class);
 System.out.println(loadedObj.someString + " / " + loadedObj.someInt); // Will give "This is some String / 10"
 ```
+Or to save/load a list of these Objects
+```java
+config.set("someClasses", oldSomeClassList);
+List<SomeClass> someClassList = config.getMappableList("someClasses");
+```
 (The BukkitCustomConfig also extends ExpandableCustomConfig and defines default object mappers for ItemStack and Location)
