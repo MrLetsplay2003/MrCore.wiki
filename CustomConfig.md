@@ -122,7 +122,7 @@ ObjectMapper<SomeClass> mapper = new ObjectMapper<SomeClass>() {
 
   @Override
   public SomeClass constructObject(Map<String, Object> map) {
-    if(!requireKeys("some-string", "some-int")) return null; // This is optional, like this the method will return null instead of throwing a InvalidTypeException
+    if(!requireKeys("some-string", "some-int")) return null; // This is optional, like this the method will return null instead of throwing a InvalidTypeException if a key is missing
     String someString = (String) map.get("some-string"); // This can be safely done due to the CustomConfig type specifications
     Integer someInt = castGeneric(map.get("some-int"), Integer.class);
     return new SomeClass(someString, someInt);
