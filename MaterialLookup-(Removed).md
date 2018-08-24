@@ -13,7 +13,7 @@ MaterialLookup.byMaterial(Material.WOOL, 15);
 ```
 (will give you black wool)<br><br>
 ```java
-MaterialLookup.byMaterual(someItemStack.getData());
+MaterialLookup.byMaterial(someItemStack.getData());
 ```
 (will give you the exact type of the ItemStack, e.g. green dye)<br>
 <br>
