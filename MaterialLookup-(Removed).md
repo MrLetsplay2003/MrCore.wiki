@@ -1,3 +1,5 @@
+Note: Since type ids are completely gone from Spigot since MC 1.13 this class had to be removed
+
 The MaterialLookup class can be used to look up minecraft material names (e.g. "minecraft:stone") or the "friendly" names (e.g. Stone). This can be done by using either a MaterialData instance (or material id and data), the bukkit material and its data or the minecraft material name.
 
 ## Getting a MaterialLookup instance
