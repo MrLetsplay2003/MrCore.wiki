@@ -85,7 +85,7 @@ Another example:
 ```java
 config.getKeys("abc", false, true);
 ```
-If run with our config from above, this would produce `[abc.cde, abc.xyz]`. The `false` in this case is the same as above. If you changed the `true` to another `false`, it would chop of the `abc.` bit.
+If run with our config from above, this would produce `[abc.cde, abc.xyz]`. The `false` in this case is the same as above. If you changed the `true` to another `false`, it would chop off the `abc.` bit.
 
 ### External configs
 Instead of relying on a config file, you can also load configs directly from a URL. It's as simple as saying
