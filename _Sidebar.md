@@ -1,7 +1,7 @@
 <ul>
 <li><a href="https://github.com/MrLetsplay2003/MrCore/wiki/Getting-Started">Getting Started</a></li>
 <li>
-  <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig-(Outdated)">CustomConfig (Outdated)</a>
+  <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">CustomConfig (Outdated)</a>
   <ul>
     <li>
       <a href="https://github.com/MrLetsplay2003/MrCore/wiki/CustomConfig">Users</a>
