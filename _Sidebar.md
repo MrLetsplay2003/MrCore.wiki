@@ -28,7 +28,6 @@
     </li>
   </ul>
 </li>
-<li><a href="https://github.com/MrLetsplay2003/MrCore/wiki/MaterialLookup-(Removed)">MaterialLookup (Removed)</a></li>
 </ul>
 <br>
 Need more help?
