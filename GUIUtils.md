@@ -1,3 +1,5 @@
+**This page is currently outdated and needs updating**
+
 # GUIUtils
 GUIUtils is a class for the easy creation of complex GUIs.
 All the GUI actions are handled by MrCore and do not have to be fetched manually.
