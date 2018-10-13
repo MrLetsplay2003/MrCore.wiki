@@ -130,7 +130,7 @@ GUIHolderPropertyMap map = new GUIHolderPropertyMap();
 and then call the methods like you would on a GUIHolder
 ```java
 map.put("abc", "cde"); // Not recommended
-map.put(plugin, "abc", "def"); // plugin is your plugin instance. This method is used to prevent field name collision
+map.put(plugin, "abc", "def"); // 'plugin' is your plugin instance. This method exists to prevent field name collision between plugins
 
 map.get("abc"); // Returns "cde"
 map.get(plugin, "abc"); // Returns "def"
