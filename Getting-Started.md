@@ -14,6 +14,7 @@ You also need to add the jitpack.io repository
   <url>https://jitpack.io</url>
 </repository>
 ```
+For more information see the [https://jitpack.io/docs/#building-with-jitpack](JitPack Docs Page)
 
 # In a Spigot plugin
 Firstly, you should include the maven dependency stated above. Alternatively, you can just import the plugin into your classpath as well.<br>
