@@ -4,26 +4,46 @@
 
 ## Properties
 ### Normal properties
-Normal properties like Strings, Integers, Decimals, etc. don't need any special formatting. You just write them in plain text, there's no " or ' around them needed. Every subproperty is indented using 2 spaces<br>
-e.g.:<br>
+A property consists of a key and a value (e.g. `this-is-a-key: <value>`). Sub-properties (`property.sub-property`) are indented using 2 spaces.
 ```yml
-something: 
-  test: abc
-  some-number: 123
+this-is-a-key: "This is a value"
+property:
+  sub-property: 1
+```
+Multiple properties combined under a single "super-property" are called *sections*
+```yml
+this-is-a-section:
+  property-one: "Yay!"
+  property-two: 2
+```
+#### Numbers & Booleans
+Numbers and Booleans are just the plain values written after the key. They don't need to be formatted in any special way
+```yml
+my-boolean: true
+my-integer: 1234
+my-double: 123.45
+```
+#### Strings
+Strings need to be wrapped in quotes (`"`) to be recognized as such, otherwise the config parser will throw an error<br>
+Escaping works very similar to string escaping in [JSON](https://www.json.org/json-en.html)
+```yml
+string-stuff: 
+  test: "This is a string. Special characters can be escaped using backslashes: \" is a quote, \\ is a backslash"
+  unicode: "Unicode escapes work very similar to JSON too. \u263A is a smiley face. This is not required to be escaped though ☺"
 ```
 ### Lists
-Lists need to be indented 2 spaces from their declaring key and every entry is prefixed with `- `. They also don't need any special formatting like " or ' around them.
-
-e.g.:<br>
+Lists need to be indented 2 spaces from their declaring key and every entry is prefixed with `- `.
 ```yml
-some-list: 
-  - Some entry
-  - Some other entry
+my-string-list: 
+  - "Some entry"
+  - "Some other entry"
 an-integer-list:
   - 1
   - 2
 ```
-
+### Complex objects & Lists of them
+// TODO
+<br>
 ## Comments
 The header comment (at the very top of the config) has to be prefixed with `## `, normal comments need to be prefixed with `# `
 
@@ -31,36 +51,34 @@ The header comment (at the very top of the config) has to be prefixed with `## `
 <a name="developers"></a>
 # For developers
 ## Setting up the CustomConfig
-First, you need to create a CustomConfig instance
+CustomConfigs can be loaded using the handy ConfigLoader (me.mrletsplay.mrcore.config.ConfigLoader) class
 ```java
-CustomConfig config = new CustomConfig(configFile, false);
-```
-The `false` in this case stands for the "normal" human-readable format (true would make it more compact but not readable, if that's what you want), the configFile is up to you.<br>
-If you want to add some default save properties, you can just add them to the end<br>
-<br>
-Next, you need to load the config using
-```java
-config.loadConfigSafely();
-```
-The "safely" part is just so you don't need to add a try/catch block around it. It does *not* ignore or hide errors though, they will still be printed to the console.<br>
-## Adding defaults
-There are multiple ways to add defaults
+FileCustomConfig fileConfig = ConfigLoader.loadFileConfig(myConfigFile); // This will load a FileCustomConfig from the given file
 
-### 1. Default config from file
-To load a default config from a file, you do something like this:
+CustomConfig streamConfig = ConfigLoader.loadStreamConfig(anInputStream, true); // This will load a CustomConfig from the given InputStream. This config will not have the #saveToFile() method available
+```
+If you're very fancy (or are just using another implementation, such as the BukkitCustomConfig), you can use custom types as well
 ```java
-CustomConfig defaults = new CustomConfig(defaultFile, false);
-config.loadDefaults(defaults, false);
+BukkitCustomConfig aBukkitConfig = ConfigLoader.loadConfigFromFile(new BukkitCustomConfig(configFile), configFile, false);
+```
+The `false` at the end is for auto-conversion of the config to the newest version. The API is currently not available though and that parameter will most likely be removed in a future update. Just leave it to `false` for now.
+## Adding defaults
+### 1. Using another CustomConfig instance
+To load defaults from another CustomConfig instance, you can do something like this:
+```java
+CustomConfigs myDefaults = // ... load the config from somewhere else
+config.addDefaults(myDefaults); // This will add all of the properties in `myDefaults` as defaults to `config`
+config.applyDefaults(); // Apply the defaults
 ```
 The second parameter is set to `false`, so it doesn't override the existing properties if they are already set
 
-### 2. Default from class path
-You can also load a default config from a specific class path. Just keep in mind that it uses the class loader from its own class
+### 2. Setting defaults manually
+You can also set each of the default properties manually
 ```java
-config.loadDefaultFromClassPathSafely("someClassPath/config.yml", false);
+config.addDefault("something.my-property", true);
+config.addDefault("something.another-property", "Very cool default value");
+config.applyDefaults(); // Apply the defaults
 ```
-The second parameter and the "safely" part are the same as described above (no overrides, no try/catch)<br>
-*(You can't load compact defaults from class path, though i'll maybe add that as well at some point)*
 
 <a name="other"></a>
 ## Other features
@@ -69,7 +87,7 @@ The second parameter and the "safely" part are the same as described above (no o
 <br>
 Example usage:
 ```java
-config.getKeys(false);
+config.getKeys();
 ```
 This will list all the top layer keys, so in a config like this:
 ```yml
@@ -79,7 +97,11 @@ abc:
 def: 
   ghi: Something else
 ```
-it would return `[abc, def]`. If the false was replaced with a `true`, the output would be `[abc, abc.cde, abc.xyz, def, def.ghi]`. (If set to true, all keys from subclasses would be added as well)
+it would return `[abc, def]`, while
+```java
+config.getKeys(true, true); // Deep/Recursive & full keys (Full keys is irrelevant in this case because we're on the top layer anyway)
+```
+would produce `[abc, abc.cde, abc.xyz, def, def.ghi]`
 
 Another example:
 ```java
@@ -87,13 +109,9 @@ config.getKeys("abc", false, true);
 ```
 If run with our config from above, this would produce `[abc.cde, abc.xyz]`. The `false` in this case is the same as above. If you changed the `true` to another `false`, it would chop off the `abc.` bit.
 
-### External configs
-Instead of relying on a config file, you can also load configs directly from a URL. It's as simple as saying
-```java
-new CustomConfig(configURL, false).loadConfigSafely();
-```
-and there you go! The config was now loaded straight from the internet. You can't save external configs though, but you could load them into another config with `loadDefault()`
-### Object Mappers (ConfigExpansions.ExpandableCustomConfig)
+# OUTDATED CONTENT AHEAD
+## The section below needs to be updated
+### Object Mappers (me.mrletsplay.mrcore.config.mapper.ObjectMapper)
 _Note: Bukkit classes that implement ConfigSerializable are not yet handled by the CustomConfig, though that is planned for a future update_<br>
 Object mappers can be used to save and retrieve complex objects in a CustomConfig.<br>
 To use them, you first need to register them to yout ExpandableCustomConfig instance<br>
