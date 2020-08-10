@@ -92,10 +92,10 @@ config.getKeys();
 This will list all the top layer keys, so in a config like this:
 ```yml
 abc: 
-  cde: Something
-  xyz: test
+  cde: "Something"
+  xyz: "test"
 def: 
-  ghi: Something else
+  ghi: "Something else"
 ```
 it would return `[abc, def]`, while
 ```java
